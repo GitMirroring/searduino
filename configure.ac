@@ -164,13 +164,24 @@ AC_ARG_ENABLE([shared-test],
 
 AC_ARG_ENABLE([debian-sources],
   [AS_HELP_STRING([--enable-debian-sources],
-	  [Use Arduino source code from Debian packages)])],
+	  [Use Arduino source code from Debian packages])],
   [case $enableval in
      yes|no) ;;
      *)      AC_MSG_ERROR([bad value $enableval for debian-sources option]) ;;
    esac
    debian_sources=$enableval],
   [debian_sources=no]
+)
+
+AC_ARG_ENABLE([fedora-sources],
+  [AS_HELP_STRING([--enable-fedora-sources],
+	  [Use Arduino source code from Fedora packages])],
+  [case $enableval in
+     yes|no) ;;
+     *)      AC_MSG_ERROR([bad value $enableval for fedora-sources option]) ;;
+   esac
+   fedora_sources=$enableval],
+  [fedora_sources=no]
 )
 
 
@@ -200,19 +211,9 @@ AC_ARG_ENABLE([avrtools-copy],
 
 
 
-AC_ARG_ENABLE([fedora-sources],
-  [AS_HELP_STRING([--enable-fedora-sources],
-	  [Use Arduino source code from Fedora packages])],
-  [case $enableval in
-     yes|no) ;;
-     *)      AC_MSG_ERROR([bad value $enableval for fedora-sources option]) ;;
-   esac
-   fedora_sources=$enableval],
-  [fedora_sources=no]
-)
-if test "$fedora_sources" = "yes"; then
-   debian_sources="yes"
-fi
+#if test "$fedora_sources" = "yes"; then
+#   debian_sources="yes"
+#fi
 
 
 if test "$python_ext_enabled" = "yes"; then
@@ -267,7 +268,7 @@ then
     CPPFLAGS="$CPPFLAGS -I$dir"
   done
 else
-    AX_JNI_INCLUDE_DIR2
+    AX_JNI_INCLUDE_DIR
     for JNI_INCLUDE_DIR in $JNI_INCLUDE_DIRS
     do
 	CPPFLAGS="$CPPFLAGS -I$JNI_INCLUDE_DIR -I$JNI_INCLUDE_DIR/linux"
@@ -294,8 +295,10 @@ AM_CONDITIONAL(COPY_AVR,           test "x$avrtools_copy" = "xyes")
 
 AM_CONDITIONAL(BUILD_DOC,          test x$seard_doc = xyes)
 AM_CONDITIONAL(DEBIAN_SOURCES,     test x$debian_sources = xyes)
+AM_CONDITIONAL(FEDORA_SOURCES,     test x$fedora_sources = xyes)
 #AM_CONDITIONAL(DEBIANSOURCES,     test "x$debian_sources" = "xyes")
 AM_CONDITIONAL(DEBIANSOURCES,      test x$debian_sources = xyes)
+AM_CONDITIONAL(FEDORASOURCES,      test x$fedora_sources = xyes)
 
 AM_CONDITIONAL(UNITTEST,       test "x$ut_enabled"     = "xyes")
 AM_CONDITIONAL(SHAREDTEST,     test "x$st_enabled"     = "xyes")
@@ -479,7 +482,11 @@ setup_debianized()
     cat mk/debian-mk/arduino-sources/Makefile.tmpl  | sed "s,__INSTALL_DIR__,${SEARD_PREFIX},g" > \
                  debian-mk/arduino-sources/Makefile
     exit_on_failure $? "Prepared arduino-sources Makefile (debian/fedora)"
+}
 
+setup_fedoraized()
+{
+    setup_debianized 
 }
 
 prepare_examples()
@@ -546,6 +553,17 @@ prepare_test_mk()
      export DEBIAN_SOURCE_SUBST="true"
   fi
 
+  if test "x$fedora_sources"  != "xyes"  ;
+  then
+     export FEDORA_SOURCE_SUBST="false"
+  else
+     export FEDORA_SOURCE_SUBST="true"
+  fi
+
+    #
+    # Debian
+    #
+
     cat test/arduino-lib/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/arduino-lib/Makefile
     exit_on_failure $? "Prepared  test/arduino-lib"
 
@@ -573,6 +591,37 @@ prepare_test_mk()
     cat test/static/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/static/Makefile
     exit_on_failure $? "Prepared  test/static"
 
+    #
+    # Fedora
+    #
+
+    cat test/arduino-lib/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/arduino-lib/Makefile
+    exit_on_failure $? "Prepared  test/arduino-lib"
+
+    cat test/hw/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/hw/Makefile
+    exit_on_failure $? "Prepared  test/hw"
+
+    cat test/arduino-code-dynamic/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/arduino-code-dynamic/Makefile
+    exit_on_failure $? "Prepared  test/arduino-code-dynamic"
+
+    cat test/arduino-code-static/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/arduino-code-static/Makefile
+    exit_on_failure $? "Prepared  test/arduino-code-static"
+
+    cat test/stub/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/stub/Makefile
+    exit_on_failure $? "Prepared  test/stub"
+
+    cat test/searduino_loop/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/searduino_loop/Makefile
+    exit_on_failure $? "Prepared  test/searduino_loop"
+
+    cat test/shared/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/shared/Makefile
+    exit_on_failure $? "Prepared  test/shared"
+
+    cat test/shared-main/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/shared-main/Makefile
+    exit_on_failure $? "Prepared  test/shared-main"
+
+    cat test/static/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/static/Makefile
+    exit_on_failure $? "Prepared  test/static"
+
 }
 
 
@@ -587,6 +636,7 @@ replace_vars()
         sed "s,__INSTALL_DIR__,${SEARD_PREFIX},g"      | \
         sed "s,__CYGWIN__,${CYGWIN},g"                 | \
         sed "s,__DEBIAN_SOURCES__,$debian_sources,g"   | \
+        sed "s,__FEDORA_SOURCES__,$fedora_sources,g"   | \
         sed "s,__ARDUINO_PATH__,${ARDUINO_PATH},g"     | \
         sed "s,__ARDUINO_SOURCES_FROM__,${ARDUINO_SOURCES_FROM},g"      | \
         sed "s,__SEARDUINO_VERSION_MAJOR__,${VERSION_LONG_MAJOR},g"     | \
@@ -655,10 +705,22 @@ echo "prefix: ${prefix}   SEARD_PREFIX=${SEARD_PREFIX}"
 export SEARD_PREFIX
 
 #
-#  DEBIAN or not
+#  Debian, Fedora or not
 # 
-if test "x$debian_sources"  != "xyes"  ;
+if test "x$debian_sources"  = "xyes"  ;
 then
+    echo "Not downloading Arduino sources from internet since debian enabled"
+    setup_debianized
+    export ARDUINO_PATH=/usr/share/arduino/hardware/arduino/	
+    export ARDUINO_SOURCES_FROM=Debian
+elif test "x$fedora_sources"  = "xyes"  ;
+then
+    echo "Not downloading Arduino sources from internet since fedora enabled"
+    setup_fedoraized
+    export ARDUINO_PATH=/usr/share/arduino/hardware/arduino/avr
+    export ARDUINO_SOURCES_FROM=Fedora
+else
+    echo "Downloading Arduino sources from internet since neither fedora or debian enabled"
     GET_SRC_ARGS=""
     if test "x$avrtools_copy" = "xyes" ;
     then
@@ -669,11 +731,6 @@ then
     exit_on_failure $? ./bin/get-arduino-src.sh
     export ARDUINO_PATH=${SEARD_PREFIX}/
     export ARDUINO_SOURCES_FROM=Arduino
-else
-  echo "Not downloading Arduino sources from internet"
-  setup_debianized
-  export ARDUINO_PATH=/usr/share/arduino/hardware/arduino/	
-  export ARDUINO_SOURCES_FROM=Debian
 fi
 
 
@@ -784,8 +841,9 @@ AC_SUBST(PEARDUINO_SUPPORT)
 AC_SUBST(JAVA_EXT_SUPPORT)
 AC_SUBST(JEARDUINO_SUPPORT)
 AC_SUBST(DEBIAN_SOURCES)
+AC_SUBST(FEDORA_SOURCES)
 AC_SUBST(BUILD_DOC)
-AC_SUBST(DEBIANSOURCES)
+AC_SUBST(FEDORASOURCES)
 
 
 
@@ -836,7 +894,8 @@ AC_MSG_NOTICE([summary of build options:
   ------------------
     X11:              $USE_XTEST ($LIBXTST)
 
-  Use Debian/Fedora Arduino: $debian_sources
+  Use Debian Arduino: $debian_sources
+  Use Fedora Arduino: $fedora_sources
 
   $AVR_COPY_MSG0
   $AVR_COPY_MSG1
