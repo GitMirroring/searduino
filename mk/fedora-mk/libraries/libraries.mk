@@ -25,36 +25,56 @@
 #
 SEARDUINO_PATH=../..
 FEDORA_BUILD=true
-FEDROASOURCES=true
+FEDORASOURCES=true
 
 ARDUINO_SOURCE_PATH=/usr/share/arduino/hardware/arduino/avr/cores/arduino/
-ARDUINO_PATH=/usr/share/arduino/hardware/arduino/avr
+ARDUINO_PATH=/usr/share/arduino/
+ARDUINO_SHORT_PATH=/usr/share/arduino/
 ARDUINO_LIBS_SOURCE_PATH=/usr/share/arduino/libraries
 
 
 
-SRC_C= $(ARDUINO_LIBS_SOURCE_PATH)/Wire/utility/twi.c
+SRC_C= \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/Wire/src/utility/twi.c \
+  $(ARDUINO_SHORT_PATH)/libraries/TFT/src/utility/glcdfont.c 
+
+
 SRC_CXX= \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/Ethernet.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/EthernetServer.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/Dhcp.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/utility/w5100.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/utility/socket.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/EthernetUdp.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/Dns.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Ethernet/EthernetClient.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Wire/Wire.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/SPI/SPI.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/LiquidCrystal/LiquidCrystal.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/SoftwareSerial/SoftwareSerial.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/SD/SD.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/SD/utility/SdVolume.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/SD/utility/SdFile.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/SD/utility/Sd2Card.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/SD/File.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Stepper/Stepper.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/EEPROM/EEPROM.cpp \
-	$(ARDUINO_LIBS_SOURCE_PATH)/Servo/Servo.cpp 
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/abi.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/HardwareSerial0.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/USBCore.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/CDC.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/HardwareSerial1.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/Stream.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/new.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/HardwareSerial3.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/WMath.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/HardwareSerial.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/HardwareSerial2.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/Tone.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/Print.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/WString.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/PluggableUSB.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/IPAddress.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/cores/arduino/main.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/SPI/src/SPI.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/SoftwareSerial/src/SoftwareSerial.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/Wire/src/Wire.cpp \
+  $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/HID/src/HID.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Stepper/src/Stepper.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/TFT/src/utility/Adafruit_GFX.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/TFT/src/utility/Adafruit_ST7735.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/TFT/src/TFT.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/EthernetServer.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/Dns.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/EthernetUdp.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/EthernetClient.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/Ethernet.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/Dhcp.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/utility/w5100.cpp \
+  $(ARDUINO_SHORT_PATH)/libraries/Ethernet/src/utility/socket.cpp 
+
+#	$(ARDUINO_LIBS_SOURCE_PATH)/LiquidCrystal/LiquidCrystal.cpp \
 
 #./Firmata/Firmata.cpp
 

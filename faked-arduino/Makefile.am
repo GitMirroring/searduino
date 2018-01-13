@@ -24,7 +24,6 @@
 AUTOMAKE_OPTIONS = gnu
 SUBDIRS=include arduino wire EEPROM Ethernet Firmata LiquidCrystal SD Servo SoftwareSerial SPI Stepper 
 
-
 LIB_SEARDUINO_H_FILES=\
        ./include/arduino/ext_io.h \
        ./include/arduino/boards/pins_due.h \
@@ -116,13 +115,23 @@ if DEBIANSOURCES
 SEARDUINO_INC_PATH=/usr/share/arduino/hardware/arduino/cores/arduino/
 SEARDUINO_LIB_INC_PATH=/usr/share/arduino/libraries
 else
+if FEDORASOURCES
+SEARDUINO_INC_PATH=/usr/share/arduino/hardware/arduino/avr/cores/arduino/
+SEARDUINO_LIB_INC_PATH=/usr/share/arduino/libraries
+ARDUINO_VERSION_FLAG=-DARDUINO_1_04
+else
 SEARDUINO_INC_PATH=../arduino-sources/core
 SEARDUINO_LIB_INC_PATH=../arduino-sources/libraries
 endif
+endif
+
+#/usr/share/arduino/Wire.h
 
 AM_CFLAGS= \
+           -I$(ARDUINO_PATH)/           \
            -I$(SEARDUINO_INC_PATH)/           \
-           -I$(SEARDUINO_LIB_INC_PATH)/Wire \
+           -I$(SEARDUINO_LIB_INC_PATH)/Wire/ \
+           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/ \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire/utility  \
            -I$(SEARDUINO_LIB_INC_PATH)/LiquidCrystal \
            -I../faked-arduino/include/arduino  \
@@ -131,13 +140,15 @@ AM_CFLAGS= \
            -I../arduino-extras/include/        \
            $(PEDANTIC_FLAGS) -DPACKAGE="\"$(PACKAGE)\"" \
            -DVERSION="\"$(VERSION)\"" $(XTEST_C_FLAGS)  \
-           -DSEARDUINO_STUB
+           -DSEARDUINO_STUB \
+	    $(ARDUINO_VERSION_FLAG)
 
 
 
 AM_CXXFLAGS= \
            -I$(SEARDUINO_INC_PATH)/           \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire \
+           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/ \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire/utility \
            -I$(SEARDUINO_LIB_INC_PATH)/Servo \
            -I$(SEARDUINO_LIB_INC_PATH)/LiquidCrystal \
@@ -145,7 +156,8 @@ AM_CXXFLAGS= \
            -I../faked-arduino/include/avr       \
            -I../faked-arduino/include/          \
            -I../arduino-extras/include/         \
-           $(PEDANTIC_FLAGS) $(XTEST_C_FLAGS) -DSEARDUINO_STUB
+           $(PEDANTIC_FLAGS) $(XTEST_C_FLAGS) -DSEARDUINO_STUB \
+           $(ARDUINO_VERSION_FLAG)
 
 tag:
 	find . -name "*.c" -o -name "*.h" -o -name "*.cpp" | xargs etags

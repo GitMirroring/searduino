@@ -24,7 +24,7 @@
 #
 #
 
-INSTALLATION_DIR=/opt/searduino
+INSTALLATION_DIR=/usr/local
 
 all: uno mega due mega2560 leonardo
 

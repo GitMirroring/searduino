@@ -21,12 +21,12 @@
  * MA  02110-1301, USA.                                              
  ****/
 
-#include "Platform.h"
+//#include "Platform.h"
 #include "USBAPI.h"
 #include "USBDesc.h"
 
 
-#include "Platform.h"
+//#include "Platform.h"
 #include "USBAPI.h"
 #include "USBDesc.h"
 

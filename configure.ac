@@ -486,7 +486,26 @@ setup_debianized()
 
 setup_fedoraized()
 {
-    setup_debianized 
+    mkdir -p fedora-mk/libraries/	
+    mkdir -p fedora-mk/arduino-sources/	
+
+    cp -r mk/arduino-sources           fedora-mk/
+    cp -r mk/libraries                 fedora-mk/
+
+    cp mk/fedora-mk/arduino-sources/arduino-sources.mk   fedora-mk/arduino-sources/
+    cp mk/fedora-mk/libraries/libraries.mk               fedora-mk/libraries/
+
+    cat mk/fedora-mk/Makefile.tmpl  | sed "s,__INSTALL_DIR__,${SEARD_PREFIX},g" > \
+                 fedora-mk/Makefile
+    exit_on_failure $? "Prepared top level Makefile (fedora/fedora)"
+    
+    cat mk/fedora-mk/libraries/Makefile.tmpl  | sed "s,__INSTALL_DIR__,${SEARD_PREFIX},g" > \
+                 fedora-mk/libraries/Makefile
+    exit_on_failure $? "Prepared libraries Makefile (fedora/fedora)"
+    
+    cat mk/fedora-mk/arduino-sources/Makefile.tmpl  | sed "s,__INSTALL_DIR__,${SEARD_PREFIX},g" > \
+                 fedora-mk/arduino-sources/Makefile
+    exit_on_failure $? "Prepared arduino-sources Makefile (fedora/fedora)"
 }
 
 prepare_examples()
@@ -733,7 +752,6 @@ else
     export ARDUINO_SOURCES_FROM=Arduino
 fi
 
-
 #
 #
 #
@@ -843,6 +861,7 @@ AC_SUBST(JEARDUINO_SUPPORT)
 AC_SUBST(DEBIAN_SOURCES)
 AC_SUBST(FEDORA_SOURCES)
 AC_SUBST(BUILD_DOC)
+AC_SUBST(DEBIANSOURCES)
 AC_SUBST(FEDORASOURCES)
 
 

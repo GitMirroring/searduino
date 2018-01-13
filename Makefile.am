@@ -2,8 +2,13 @@ if DEBIAN_SOURCES
    SUBDIRS =         debian-mk arduino-extras faked-arduino extensions simulators mk example test tools scripts 
    DIST_SUBDIRS = $(SUBDIRS)
 else
+if FEDORA_SOURCES
+   SUBDIRS =         fedora-mk arduino-extras faked-arduino extensions simulators mk example test tools scripts 
+   DIST_SUBDIRS = $(SUBDIRS)
+else 
    SUBDIRS =   arduino-sources arduino-extras faked-arduino extensions simulators mk example test tools scripts
    DIST_SUBDIRS = $(SUBDIRS)
+endif
 endif
 # lib
 

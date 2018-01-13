@@ -24,9 +24,11 @@
 #define USBCON
 #define CDC_ENABLED
 
-#include "Platform.h"
-#include "Stream.h"
 #include "USBAPI.h"
+#ifndef ARDUINO_1_04
+#include "Platform.h"
+#endif
+#include "Stream.h"
 
 #include "utils/print.h"
 
@@ -47,26 +49,31 @@ int CDC_GetInterface(u8* interfaceNum)
   return 0;
 }
 
-bool CDC_Setup(Setup& setup)
+/*bool CDC_Setup(Setup& setup)
 {
   return false;
 }
+*/
 
 int _serialPeek = -1;
+#ifndef ARDUINO_1_04
 void Serial_::begin(uint16_t baud_count)
 {
   cdc_serial_initialised = 1;
 }
+#endif
 
 void Serial_::end(void)
 {
   ;
 }
 
+#ifndef ARDUINO_1_04
 void Serial_::accept(void) 
 {
   ;
 }
+#endif
 
 int Serial_::available(void)
 {

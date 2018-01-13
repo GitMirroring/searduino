@@ -21,7 +21,7 @@
  * MA  02110-1301, USA.                                              
  ****/
 
-#include "Platform.h"
+//#include "Platform.h"
 #include "USBAPI.h"
 #include "USBDesc.h"
 
@@ -179,11 +179,13 @@ void InitEndpoints()
 }
 
 //	Handle CLASS_INTERFACE requests
+#ifndef ARDUINO_1_04
 static
 bool ClassInterfaceRequest(Setup& setup)
 {
   return true;
 }
+#endif
 
 void InitControl(int end)
 {
@@ -218,11 +220,13 @@ bool SendConfiguration(int maxlen)
   return true;
 }
 
+#ifndef ARDUINO_1_04
 static
 bool SendDescriptor(Setup& setup)
 {
 	return true;
 }
+#endif
 
 
 void USB_Flush(u8 ep)

@@ -88,7 +88,9 @@ INC_FLAGS=  \
             -I$(ARDUINO_INC_PATH)/core/                         \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/utility    \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/        \
+            -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/src      \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/SPI       	 \
+            -I$(ARDUINO_PATH)/libraries/SPI/src      \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Firmata   	  \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Wire/utility   \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Wire/	    \
@@ -99,6 +101,7 @@ INC_FLAGS=  \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/LiquidCrystal        \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Servo                 \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/SoftwareSerial         \
+            -I$(ARDUINO_PATH)/libraries/SoftwareSerial/src      \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Stepper
 endif
 

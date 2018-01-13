@@ -21,6 +21,7 @@
  * MA  02110-1301, USA.                                              
  ****/
 
+#include <stdint.h>
 #include "wiring_private.h"
 #include "arduino/pins_arduino.h"
 #include "arduino/searduino_pin.h"

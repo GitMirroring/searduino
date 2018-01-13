@@ -33,8 +33,6 @@ SRC_CXX=core/CDC.cpp core/HID.cpp  core/Print.cpp   core/Tone.cpp     core/WMath
 LIB_PATH=$(SEARDUINO_PATH)/arduino-sources/lib/$(BOARD)/
 LIB=$(LIB_PATH)/libsearduino.a
 
-
-
 SEARDUINO_MK=../mk/searduino-vcs.mk
 #SEARDUINO_FUNC=../mk/searduino-functions.mk
 

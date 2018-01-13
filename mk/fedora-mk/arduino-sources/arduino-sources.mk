@@ -25,15 +25,16 @@
 #
 SEARDUINO_PATH=../..
 FEDORA_BUILD=true
-FEDROASOURCES=true
+FEDORASOURCES=true
 
 ARDUINO_SOURCE_PATH=/usr/share/arduino/hardware/arduino/avr/cores/arduino/
-ARDUINO_PATH=/usr/share/arduino/hardware/arduino/avr
+ARDUINO_PATH=/usr/share/arduino/
+ARDUINO_SHORT_PATH=/usr/share/arduino/
 ARDUINO_LIBS_SOURCE_PATH=/usr/share/arduino/libraries
 
 SRC_C=$(ARDUINO_SOURCE_PATH)/WInterrupts.c  $(ARDUINO_SOURCE_PATH)/wiring_analog.c  $(ARDUINO_SOURCE_PATH)/wiring.c  $(ARDUINO_SOURCE_PATH)/wiring_digital.c  $(ARDUINO_SOURCE_PATH)/wiring_pulse.c  $(ARDUINO_SOURCE_PATH)/wiring_shift.c
 
-SRC_CXX=$(ARDUINO_SOURCE_PATH)/CDC.cpp $(ARDUINO_SOURCE_PATH)/HID.cpp  $(ARDUINO_SOURCE_PATH)/Print.cpp   $(ARDUINO_SOURCE_PATH)/Tone.cpp     $(ARDUINO_SOURCE_PATH)/WMath.cpp $(ARDUINO_SOURCE_PATH)/HardwareSerial.cpp  $(ARDUINO_SOURCE_PATH)/IPAddress.cpp  $(ARDUINO_SOURCE_PATH)/new.cpp   $(ARDUINO_SOURCE_PATH)/Stream.cpp  $(ARDUINO_SOURCE_PATH)/USBCore.cpp  $(ARDUINO_SOURCE_PATH)/WString.cpp
+SRC_CXX=$(ARDUINO_SOURCE_PATH)/CDC.cpp $(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/HID/src/HID.cpp  $(ARDUINO_SOURCE_PATH)/Print.cpp   $(ARDUINO_SOURCE_PATH)/Tone.cpp     $(ARDUINO_SOURCE_PATH)/WMath.cpp $(ARDUINO_SOURCE_PATH)/HardwareSerial.cpp  $(ARDUINO_SOURCE_PATH)/IPAddress.cpp  $(ARDUINO_SOURCE_PATH)/new.cpp   $(ARDUINO_SOURCE_PATH)/Stream.cpp  $(ARDUINO_SOURCE_PATH)/USBCore.cpp  $(ARDUINO_SOURCE_PATH)/WString.cpp
 
 LIB_PATH=$(SEARDUINO_PATH)/arduino-sources/libs/$(BOARD)/
 LIB=$(LIB_PATH)/libsearduino.a

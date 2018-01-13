@@ -35,12 +35,15 @@ INC_FLAGS= -I$(SEARDUINO_INC_PATH)/arduino-extras/             \
            -I$(ARDUINO_INC_PATH)/variants/$(VARIANT)	      \
            -I$(ARDUINO_INC_PATH)/core/                        \
            -I$(ARDUINO_INC_PATH)/cores/arduino/               \
+           -I$(ARDUINO_PATH)/hardware/arduino/avr/cores/arduino \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/utility    \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/        \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/SPI       	 \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/Firmata   	  \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/Wire/utility   \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/Wire/	    \
+           -I$(ARDUINO_PATH)/hardware/arduino/avr/libraries/Wire/src \
+           -I$(ARDUINO_LIB_INC_PATH)/libraries/Wire/src	    \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/SD/       	     \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/SD/utility	      \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/EEPROM     	       \
