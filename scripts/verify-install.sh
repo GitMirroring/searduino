@@ -3,6 +3,14 @@
 UNO=false
 VISUAL=false
 
+if [ "$(uname -s | grep -i cygwin | wc -l)" != "0" ]
+then
+    export CYGWIN_USED=true
+fi
+
+
+
+
 while  [ "$1" != "" ]
 do
     if [ "$1" = "--vcs" ]
@@ -42,8 +50,11 @@ if [ "$VCS" = "true" ]
 then
     SEARDUINO_PATH=$(pwd)
 else
-    SEARDUINO_PATH=/opt/searduino
+    SEARDUINO_PATH=/usr/local
 fi
+
+# cygwin pleaser
+PATH=$PATH:$SEARDUINO_PATH/bin
 
 
 LOG_FILE=$(pwd)/verify-sh.log
