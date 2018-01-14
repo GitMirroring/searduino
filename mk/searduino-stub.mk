@@ -26,7 +26,8 @@ JAVAC=gcj
 
 VARIANT=standard
 
-INC_FLAGS= -I$(SEARDUINO_INC_PATH)/arduino-extras/             \
+INC_FLAGS= -I$(SEARDUINO_INC_PATH)/avr/                       \
+	   -I$(SEARDUINO_INC_PATH)/arduino-extras/             \
            -I$(SEARDUINO_INC_PATH)/                             \
            -I$(SEARDUINO_INC_PATH)/arduino                       \
            -I$(SEARDUINO_INC_PATH)/faked-arduino/include         \
@@ -53,7 +54,8 @@ INC_FLAGS= -I$(SEARDUINO_INC_PATH)/arduino-extras/             \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/SoftwareSerial       \
            -I$(ARDUINO_LIB_INC_PATH)/libraries/Stepper              \
            -I$(SEARDUINO_INC_PATH)/seasim  \
-           $(VCS_IFLAGS) 
+           -I$(ARDUINO_PATH)/cores/arduino \
+            $(VCS_IFLAGS) 
 #           -I$(SEARDUINO_INC_PATH)/boards  \
 #\
 #           -I$(SEARDUINO_INC_PATH)/faked-arduino/include/arduino \
