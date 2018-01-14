@@ -22,7 +22,16 @@
 #
 
 AUTOMAKE_OPTIONS = gnu
+if DEBIANSOURCES
 SUBDIRS=include arduino wire EEPROM Ethernet Firmata LiquidCrystal SD Servo SoftwareSerial SPI Stepper 
+LIQUID_SRC=LiquidCrystal/src/liquidcrystal.cpp
+DEB_SRC=Servo/src/servo.cpp
+else
+SUBDIRS=include arduino wire EEPROM Ethernet Firmata  LiquidCrystal SD Servo SoftwareSerial SPI Stepper 
+LIQUID_SRC=LiquidCrystal/src/liquidcrystal.cpp  
+ARDUINO_SHORT_PATH=/usr/share/arduino/
+LIQUID_INC=-I$(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/LiquidCrystal/
+endif
 
 LIB_SEARDUINO_H_FILES=\
        ./include/arduino/ext_io.h \
@@ -59,9 +68,9 @@ LIB_LIBRARIES_SOURCES_FILES = \
       EEPROM/src/eeprom.cpp  \
       Ethernet/src/ethernet.cpp  \
       Firmata/src/firmata.cpp  \
-      LiquidCrystal/src/liquidcrystal.cpp  \
+      $(DEB_SRC)   \
+      $(LIQUID_SRC) \
       SD/src/sd.cpp  \
-      Servo/src/servo.cpp  \
       SoftwareSerial/src/softwareserial.cpp  \
       SPI/src/spi.cpp  \
       Stepper/src/stepper.cpp  
@@ -114,11 +123,11 @@ endif
 if DEBIANSOURCES
 SEARDUINO_INC_PATH=/usr/share/arduino/hardware/arduino/cores/arduino/
 SEARDUINO_LIB_INC_PATH=/usr/share/arduino/libraries
+ARDUINO_VERSION_FLAG=-DARDUINO_1_5
 else
 if FEDORASOURCES
 SEARDUINO_INC_PATH=/usr/share/arduino/hardware/arduino/avr/cores/arduino/
 SEARDUINO_LIB_INC_PATH=/usr/share/arduino/libraries
-ARDUINO_VERSION_FLAG=-DARDUINO_1_04
 else
 SEARDUINO_INC_PATH=../arduino-sources/core
 SEARDUINO_LIB_INC_PATH=../arduino-sources/libraries
@@ -132,6 +141,7 @@ AM_CFLAGS= \
            -I$(SEARDUINO_INC_PATH)/           \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire/ \
            -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/ \
+           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/utility/ \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire/utility  \
            -I$(SEARDUINO_LIB_INC_PATH)/LiquidCrystal \
            -I../faked-arduino/include/arduino  \
@@ -141,7 +151,9 @@ AM_CFLAGS= \
            $(PEDANTIC_FLAGS) -DPACKAGE="\"$(PACKAGE)\"" \
            -DVERSION="\"$(VERSION)\"" $(XTEST_C_FLAGS)  \
            -DSEARDUINO_STUB \
+           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/LiquidCrystal \
 	    $(ARDUINO_VERSION_FLAG)
+
 
 
 
@@ -149,6 +161,7 @@ AM_CXXFLAGS= \
            -I$(SEARDUINO_INC_PATH)/           \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire \
            -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/ \
+           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/utility/ \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire/utility \
            -I$(SEARDUINO_LIB_INC_PATH)/Servo \
            -I$(SEARDUINO_LIB_INC_PATH)/LiquidCrystal \
@@ -156,8 +169,9 @@ AM_CXXFLAGS= \
            -I../faked-arduino/include/avr       \
            -I../faked-arduino/include/          \
            -I../arduino-extras/include/         \
+           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/LiquidCrystal \
            $(PEDANTIC_FLAGS) $(XTEST_C_FLAGS) -DSEARDUINO_STUB \
-           $(ARDUINO_VERSION_FLAG)
+           $(ARDUINO_VERSION_FLAG) 
 
 tag:
 	find . -name "*.c" -o -name "*.h" -o -name "*.cpp" | xargs etags
