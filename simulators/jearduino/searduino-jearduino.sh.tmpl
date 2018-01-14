@@ -50,6 +50,12 @@ export JAVA_ARGS=" $JAVA_ARGS      -Djava.library.path=${JAVA_LIBRARY_PATH}"
 export JAVA_ARGS=" $JAVA_ARGS      com.sandklef.jearduino.Jearduino"
 
 
+OS=$(uname -s)
+if [ "$OS" = "Linux" ]
+then
+    export JAVA_ARGS=" -Dsun.java2d.xrender=f $JAVA_ARGS  "
+fi
+
 if [ "$1" = "--nroff" ]
 then
     MAN=$2
