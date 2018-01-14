@@ -58,7 +58,8 @@ ifeq (${DEBIANSOURCES},true)
   endif
 else ifeq (${FEDORASOURCES},true)
 #ARDUINO_SOURCE_PATH=/usr/share/arduino/hardware/arduino/avr/cores/arduino/
-  ARDUINO_PATH=/usr/share/arduino/hardware/arduino/avr
+  ARDUINO_PATH=/usr/share/arduino/hardware/arduino/avr/
+  #/usr/share/arduino/hardware/arduino/avr/cores/arduino/Arduino.h
   ARDUINO_LIBS_SOURCE_PATH=/usr/share/arduino/libraries
   #Debian build only
   ARDUINO_INC_PATH=$(ARDUINO_PATH)
