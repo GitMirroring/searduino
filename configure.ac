@@ -583,62 +583,63 @@ prepare_test_mk()
     # Debian
     #
 
-    cat test/arduino-lib/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/arduino-lib/Makefile
+    cat test/arduino-lib/Makefile.tmpl  | sed -e "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g"   > test/arduino-lib/Makefile
     exit_on_failure $? "Prepared  test/arduino-lib"
 
-    cat test/hw/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/hw/Makefile
+    cat test/hw/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/hw/Makefile
     exit_on_failure $? "Prepared  test/hw"
 
-    cat test/arduino-code-dynamic/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/arduino-code-dynamic/Makefile
+    cat test/arduino-code-dynamic/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/arduino-code-dynamic/Makefile
     exit_on_failure $? "Prepared  test/arduino-code-dynamic"
 
-    cat test/arduino-code-static/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/arduino-code-static/Makefile
+    cat test/arduino-code-static/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/arduino-code-static/Makefile
     exit_on_failure $? "Prepared  test/arduino-code-static"
 
-    cat test/stub/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/stub/Makefile
+    cat test/stub/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/stub/Makefile
     exit_on_failure $? "Prepared  test/stub"
 
-    cat test/searduino_loop/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/searduino_loop/Makefile
+    cat test/searduino_loop/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/searduino_loop/Makefile
     exit_on_failure $? "Prepared  test/searduino_loop"
 
-    cat test/shared/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/shared/Makefile
+    cat test/shared/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/shared/Makefile
     exit_on_failure $? "Prepared  test/shared"
 
-    cat test/shared-main/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/shared-main/Makefile
+    cat test/shared-main/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/shared-main/Makefile
     exit_on_failure $? "Prepared  test/shared-main"
 
-    cat test/static/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCE_SUBST,g" > test/static/Makefile
+    cat test/static/Makefile.tmpl  | sed "s,__DEBIANSOURCES__,$DEBIAN_SOURCES,g" > test/static/Makefile
     exit_on_failure $? "Prepared  test/static"
 
     #
     # Fedora
     #
 
-    cat test/arduino-lib/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/arduino-lib/Makefile
+
+    cat test/arduino-lib/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g" -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/arduino-lib/Makefile 
     exit_on_failure $? "Prepared  test/arduino-lib"
 
-    cat test/hw/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/hw/Makefile
+    cat test/hw/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/hw/Makefile
     exit_on_failure $? "Prepared  test/hw"
 
-    cat test/arduino-code-dynamic/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/arduino-code-dynamic/Makefile
+    cat test/arduino-code-dynamic/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/arduino-code-dynamic/Makefile
     exit_on_failure $? "Prepared  test/arduino-code-dynamic"
 
-    cat test/arduino-code-static/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/arduino-code-static/Makefile
+    cat test/arduino-code-static/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/arduino-code-static/Makefile
     exit_on_failure $? "Prepared  test/arduino-code-static"
 
-    cat test/stub/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/stub/Makefile
+    cat test/stub/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/stub/Makefile
     exit_on_failure $? "Prepared  test/stub"
 
-    cat test/searduino_loop/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/searduino_loop/Makefile
+    cat test/searduino_loop/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/searduino_loop/Makefile
     exit_on_failure $? "Prepared  test/searduino_loop"
 
-    cat test/shared/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/shared/Makefile
+    cat test/shared/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/shared/Makefile
     exit_on_failure $? "Prepared  test/shared"
 
-    cat test/shared-main/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/shared-main/Makefile
+    cat test/shared-main/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/shared-main/Makefile
     exit_on_failure $? "Prepared  test/shared-main"
 
-    cat test/static/Makefile.tmpl  | sed "s,__FEDORASOURCES__,$FEDORA_SOURCE_SUBST,g" > test/static/Makefile
+    cat test/static/Makefile.tmpl  | sed -e "s,__FEDORASOURCES__,$FEDORA_SOURCES,g"  -e "s,__ARDUINO_PATH__,${ARDUINO_PATH}/../../../,g" > test/static/Makefile
     exit_on_failure $? "Prepared  test/static"
 
 }
