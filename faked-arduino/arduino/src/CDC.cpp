@@ -25,7 +25,7 @@
 #define CDC_ENABLED
 
 #include "USBAPI.h"
-#ifndef ARDUINO_1_04
+#ifdef ARDUINO_1_5
 #include "Platform.h"
 #endif
 #include "Stream.h"
@@ -56,7 +56,7 @@ int CDC_GetInterface(u8* interfaceNum)
 */
 
 int _serialPeek = -1;
-#ifndef ARDUINO_1_04
+#ifdef ARDUINO_1_5
 void Serial_::begin(uint16_t baud_count)
 {
   cdc_serial_initialised = 1;
@@ -68,7 +68,7 @@ void Serial_::end(void)
   ;
 }
 
-#ifndef ARDUINO_1_04
+#ifdef ARDUINO_1_5
 void Serial_::accept(void) 
 {
   ;
@@ -91,6 +91,11 @@ int Serial_::read(void)
   return 0;
 }
 
+int Serial_::availableForWrite(void)
+{
+  return 0;
+}
+
 void Serial_::flush(void)
 {
   ;
@@ -107,6 +112,11 @@ size_t Serial_::write(uint8_t c)
       fprintf(stderr, "You need to call begin before using the write functions\n");
     }
   return 1;
+}
+
+size_t Serial_::write(const uint8_t *buffer, size_t size)
+{
+  return size;
 }
 
 Serial_ Serial;
