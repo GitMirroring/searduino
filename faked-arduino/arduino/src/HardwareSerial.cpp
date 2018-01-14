@@ -82,6 +82,14 @@ int HardwareSerial::read(void)
   PRINT_DUMMY_FUNCTION_IMPLEMENTATION();
 }
 
+int HardwareSerial::availableForWrite(void)
+{
+  PRINT_DUMMY_FUNCTION_IMPLEMENTATION();
+  return 0;
+}
+
+
+
 void HardwareSerial::flush()
 {
   PRINT_DUMMY_FUNCTION_IMPLEMENTATION();
