@@ -34,7 +34,7 @@ export LIB=arduino-lib.a
 # include clean target
 ARDUINO=stub
 SEARDUINO_PATH=../../
-ARDUINO_PATH=../../arduino-sources
+ARDUINO_PATH=__ARDUINO_PATH__
 
 install:
 
@@ -43,6 +43,7 @@ check:
 distdir:
 
 export DEBIANSOURCES=__DEBIANSOURCES__
+export FEDORASOURCES=__FEDORASOURCES__
 
 include $(SEARDUINO_PATH)/mk/searduino-vcs.mk
 

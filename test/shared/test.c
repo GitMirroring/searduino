@@ -44,20 +44,25 @@ int main(void)
   unsigned int interval = 100;
   unsigned char tmp=0;
   int i ;
+  int j ;
 
   init();  
   setup();
 
-  while (ctr++<50)
+  while (ctr++<500)
     {
-      /*      if (tmp) tmp=0 ; else tmp=1;
-      digitalWrite(1,digitalRead(tmp));
       for (i=FIRST_OUT;i<=LAST_OUT;i++)
 	{
-	  digitalWrite(i,digitalRead(LAST_OUT+i));
+	  digitalWrite(i,1);
+          for (j=FIRST_OUT;j<=LAST_OUT;j++)
+            {
+              if (i!=j)
+                {
+                  digitalWrite(j,0);
+                }
+            }
+          delay(interval);
 	}
-      */
-      delay(interval);
     }
   return 0;
 }
