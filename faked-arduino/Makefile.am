@@ -25,15 +25,23 @@ AUTOMAKE_OPTIONS = gnu
 if DEBIANSOURCES
 SUBDIRS=include arduino wire EEPROM Ethernet Firmata LiquidCrystal SD Servo SoftwareSerial SPI Stepper 
 LIQUID_SRC=LiquidCrystal/src/liquidcrystal.cpp
+#LIQUID_H=../libraries/LiquidCrystal/src/LiquidCrystal.h
 DEB_SRC=Servo/src/servo.cpp
 else
-SUBDIRS=include arduino wire EEPROM Ethernet Firmata  LiquidCrystal SD Servo SoftwareSerial SPI Stepper 
-LIQUID_SRC=LiquidCrystal/src/liquidcrystal.cpp  
+SUBDIRS=include arduino wire EEPROM Ethernet Firmata LiquidCrystal SD Servo SoftwareSerial SPI Stepper 
+LIQUID_SRC=LiquidCrystal/src/liquidcrystal.cpp
+#LIQUID_SRC=../libraries/LiquidCrystal/src/LiquidCrystal.cpp  
+LIQUID_H=../libraries/LiquidCrystal/src/LiquidCrystal.h
 ARDUINO_SHORT_PATH=/usr/share/arduino/
 LIQUID_INC=-I$(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/LiquidCrystal/
 endif
 
+library_includedir=$(includedir)/searduino
+library_include_HEADERS = $(LIQUID_H)
+
+
 LIB_SEARDUINO_H_FILES=\
+       $(LIQUID_H)\
        ./include/arduino/ext_io.h \
        ./include/arduino/boards/pins_due.h \
        ./include/arduino/error.h \
@@ -51,6 +59,7 @@ LIB_SEARDUINO_H_FILES=\
        ./include/utils/types.h \
        ./include/utils/error.h \
        ./include/utils/print.h \
+       ./include/util/delay.h \
        ./include/arduino/time_stuff.h \
        ./include/arduino/searduino_pin.h \
        ./include/arduino/searduino_log.h \
@@ -69,7 +78,6 @@ LIB_LIBRARIES_SOURCES_FILES = \
       Ethernet/src/ethernet.cpp  \
       Firmata/src/firmata.cpp  \
       $(DEB_SRC)   \
-      $(LIQUID_SRC) \
       SD/src/sd.cpp  \
       SoftwareSerial/src/softwareserial.cpp  \
       SPI/src/spi.cpp  \
@@ -104,6 +112,7 @@ LIB_SEARDUINO_SOURCES_FILES= \
        ./arduino/src/Tone.cpp \
        ./arduino/src/hid-backends/x11.c     \
        ./arduino/src/hid-backends/generic.c \
+	$(LIQUID_SRC) \
         $(LIB_SEARDUINO_H_FILES)  \
         $(LIB_LIBRARIES_SOURCES_FILES)
 
@@ -151,7 +160,7 @@ AM_CFLAGS= \
            $(PEDANTIC_FLAGS) -DPACKAGE="\"$(PACKAGE)\"" \
            -DVERSION="\"$(VERSION)\"" $(XTEST_C_FLAGS)  \
            -DSEARDUINO_STUB \
-           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/LiquidCrystal \
+           -I../libraries/LiquidCrystal \
 	    $(ARDUINO_VERSION_FLAG)
 
 
@@ -169,7 +178,7 @@ AM_CXXFLAGS= \
            -I../faked-arduino/include/avr       \
            -I../faked-arduino/include/          \
            -I../arduino-extras/include/         \
-           -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/LiquidCrystal \
+           -I../libraries/LiquidCrystal/src \
            $(PEDANTIC_FLAGS) $(XTEST_C_FLAGS) -DSEARDUINO_STUB \
            $(ARDUINO_VERSION_FLAG) 
 
@@ -183,4 +192,3 @@ XTESTFLAGS =
 endif
 
 AM_LDFLAGS= -ldl  $(LIBXTST)  -no-undefined
-
