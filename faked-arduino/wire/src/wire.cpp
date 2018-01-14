@@ -21,9 +21,7 @@ extern "C" {
   #include <stdlib.h>
   #include <string.h>
   #include <inttypes.h>
-  #ifndef ARDUINO_1_04
   #include "twi.h"
-  #endif
 }
 
 #include "Wire.h"
