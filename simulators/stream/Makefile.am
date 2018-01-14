@@ -39,8 +39,13 @@ if DEBIANSOURCES
 SEARDUINO_INC_PATH=/usr/share/arduino/hardware/arduino/cores/arduino/
 SEARDUINO_LIB_INC_PATH=/usr/share/arduino/libraries
 else
+if FEDORASOURCES
+SEARDUINO_INC_PATH=/usr/share/arduino/hardware/arduino/avr/cores/arduino/
+SEARDUINO_LIB_INC_PATH=/usr/share/arduino/libraries
+else
 SEARDUINO_INC_PATH=../../arduino-sources/core
 SEARDUINO_LIB_INC_PATH=../../arduino-sources/libraries
+endif
 endif
 
 bin_SCRIPTS = searduino-stream.sh 
