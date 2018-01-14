@@ -30,7 +30,18 @@
 
 #include <stdio.h>
 
-static pthread_t arduino_thread[10];
+enum {
+  SEARD_THREAD_UNDEF,
+  SEARD_THREAD_RUNNING,
+  SEARD_THREAD_DEAD
+} seard_thread_states;
+
+typedef struct seard_thread_{
+  pthread_t thread;
+  int state;
+} seard_thread;
+
+static seard_thread arduino_thread[10];
 int thread_index=0;
 
 jmethodID pin_mode_callback;
@@ -334,9 +345,12 @@ JNIEXPORT void JNICALL Java_com_sandklef_searduino_Searduino_haltArduinoCode
   //   {
       seasim_set_halted();
       usleep(200);
-
-      pthread_cancel(arduino_thread[thread_index]);
-      usleep(200);
+      if ( arduino_thread[thread_index].state==SEARD_THREAD_RUNNING )
+        {
+          pthread_cancel(arduino_thread[thread_index].thread);
+          arduino_thread[thread_index].state=SEARD_THREAD_DEAD;
+          usleep(200);
+        }
 
       // arduino_thread[thread_index]=0;
     // }
@@ -394,7 +408,15 @@ JNIEXPORT void JNICALL Java_com_sandklef_searduino_Searduino_startArduinoCode
       //      pthread_join(arduino_thread[thread_index], (void**)&retval);
       //printf ("starting thread....join returned: %d\n", retval);
 
-      pthread_cancel(arduino_thread[thread_index]);
+      if ( arduino_thread[thread_index].state==SEARD_THREAD_RUNNING )
+        {
+          printf ("%s:%d:%s  thread: cancel", __FILE__, __LINE__, __func__);
+          pthread_cancel(arduino_thread[thread_index].thread);
+          arduino_thread[thread_index].state=SEARD_THREAD_DEAD;
+          usleep(200);
+        }
+  
+  //  pthread_cancel(arduino_thread[thread_index]);
       // arduino_thread[thread_index]=0;
     // }
 
@@ -408,7 +430,9 @@ JNIEXPORT void JNICALL Java_com_sandklef_searduino_Searduino_startArduinoCode
 
   seasim_set_running();
 
-  pthread_create(&arduino_thread[thread_index], NULL, arduino_code_impl, NULL);
+  printf ("%s:%d:%s  thread: create", __FILE__, __LINE__, __func__);
+  pthread_create(&arduino_thread[thread_index].thread, NULL, arduino_code_impl, NULL);
+  arduino_thread[thread_index].state=SEARD_THREAD_RUNNING;
 }
 
 
@@ -560,7 +584,9 @@ JNIEXPORT jint JNICALL Java_com_sandklef_searduino_Searduino_setArduinoCodeName
   //  printf ("board code: %s\n", strCIn);
 
   //  printf (" ----------------------------------------->  loading code %s\n", strCIn);
+  printf ("%s:%d:%s  set code name", __FILE__, __LINE__, __func__);
   ret = seasim_set_arduino_code_name(strCIn);
+  printf ("%s:%d:%s  set code name", __FILE__, __LINE__, __func__);
   //  printf (" <-----------------------------------------  loading code returned: %d\n", ret); fflush(stdout); 
   
   if (ret==1)
