@@ -21,7 +21,9 @@
  * MA  02110-1301, USA.                                              
  ****/
 
-//#include "Platform.h"
+#ifdef ARDUINO_1_5
+#include "Platform.h"
+#endif
 #include "USBAPI.h"
 #include "USBDesc.h"
 
@@ -179,7 +181,7 @@ void InitEndpoints()
 }
 
 //	Handle CLASS_INTERFACE requests
-#ifndef ARDUINO_1_04
+#ifdef ARDUINO_1_5
 static
 bool ClassInterfaceRequest(Setup& setup)
 {
@@ -220,7 +222,7 @@ bool SendConfiguration(int maxlen)
   return true;
 }
 
-#ifndef ARDUINO_1_04
+#ifdef ARDUINO_1_5
 static
 bool SendDescriptor(Setup& setup)
 {
