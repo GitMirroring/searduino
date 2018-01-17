@@ -86,6 +86,7 @@ INC_FLAGS=  \
             -I$(ARDUINO_INC_PATH)/variants/$(VARIANT)	      \
             -I$(ARDUINO_INC_PATH)/cores/arduino/               \
             -I$(ARDUINO_INC_PATH)/core/                         \
+            -I$(ARDUINO_PATH)/cores/arduino \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/utility    \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/        \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Ethernet/src      \
