@@ -186,8 +186,8 @@ if [ -f arduino-sources/core/WMath.cpp2 ]
 then
     echo "Arduino code already downloaded, skipping download and unpack"
 else
-#    get_sources
-#    unpack_sources
+    get_sources
+    unpack_sources
     setup_sources
 fi
 
