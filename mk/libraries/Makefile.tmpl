@@ -59,34 +59,34 @@ install: due uno mega mega2560 due leonardo
 	 @cp -r libs/*     $(INSTALLATION_DIR)/share/searduino/arduino-libs/
 
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/EEPROM
-	 @cp -r EEPROM/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/EEPROM/	
+	 @cp -r EEPROM/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/EEPROM/	
 
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Ethernet
-	 @cp -r Ethernet/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Ethernet/	
+	 @cp -r Ethernet/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Ethernet/	
 
-	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Firmata
-	 @cp -r Firmata/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Firmata/	
+#	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Firmata
+#	 @cp -r Firmata/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Firmata/	
 
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/LiquidCrystal
-	 @cp -r LiquidCrystal/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/LiquidCrystal/ 
+	 @cp -r LiquidCrystal/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/LiquidCrystal/ 
 
-	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SD
-	 @cp -r SD/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SD/		       
+#	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SD
+#	 @cp -r SD/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SD/		       
 
-	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Servo
-	 @cp -r Servo/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Servo/		       
+#	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Servo
+#	 @cp -r Servo/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Servo/		       
 
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SoftwareSerial
-	 @cp -r SoftwareSerial/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SoftwareSerial/      
+	 @cp -r SoftwareSerial/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SoftwareSerial/      
 
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SPI
-	 @cp -r SPI/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SPI/			      
+	 @cp -r SPI/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SPI/			      
 
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Stepper
-	 @cp -r Stepper/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Stepper/		      
+	 @cp -r Stepper/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Stepper/		      
 
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Wire
-	 @cp -r Wire/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Wire/
+	 @cp -r Wire/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Wire/
 	 
 
 distdir:

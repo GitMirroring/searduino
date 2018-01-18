@@ -26,8 +26,20 @@
 SEARDUINO_PATH=../../
 ARDUINO_PATH=../
 
-SRC_C= ./Wire/utility/twi.c
-SRC_CXX=./Ethernet/Ethernet.cpp ./Ethernet/EthernetServer.cpp ./Ethernet/Dhcp.cpp ./Ethernet/utility/w5100.cpp ./Ethernet/utility/socket.cpp ./Ethernet/EthernetUdp.cpp ./Ethernet/Dns.cpp ./Ethernet/EthernetClient.cpp  ./Wire/Wire.cpp ./SPI/SPI.cpp ./LiquidCrystal/LiquidCrystal.cpp ./SoftwareSerial/SoftwareSerial.cpp ./SD/SD.cpp ./SD/utility/SdVolume.cpp ./SD/utility/SdFile.cpp ./SD/utility/Sd2Card.cpp ./SD/File.cpp ./Stepper/Stepper.cpp ./EEPROM/EEPROM.cpp ./Servo/Servo.cpp 
+SRC_C= ./Wire/src/utility/twi.c
+SRC_CXX=./Ethernet/src/Ethernet.cpp \
+ ./Ethernet/src/EthernetServer.cpp  \
+ ./Ethernet/src/Dhcp.cpp \
+ ./Ethernet/src/utility/w5100.cpp \
+ ./Ethernet/src/utility/socket.cpp \
+ ./Ethernet/src/EthernetUdp.cpp \
+ ./Ethernet/src/Dns.cpp \
+ ./Ethernet/src/EthernetClient.cpp \
+ ./Wire/src/Wire.cpp \
+ ./SPI/src/SPI.cpp  \
+ ./SoftwareSerial/src/SoftwareSerial.cpp \
+ ./Stepper/src/Stepper.cpp \
+ ./HID/src/HID.cpp
 
 #./Firmata/Firmata.cpp
 

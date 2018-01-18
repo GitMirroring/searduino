@@ -50,7 +50,7 @@ if [ "$VCS" = "true" ]
 then
     SEARDUINO_PATH=$(pwd)
 else
-    SEARDUINO_PATH=/usr/local
+    SEARDUINO_PATH=/tmp/searduino
 fi
 
 # cygwin pleaser
