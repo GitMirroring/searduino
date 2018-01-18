@@ -139,8 +139,8 @@ setup_sources()
     exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/avr/variants/* arduino-sources/variants/
     echo "---------- COPY     download-tmp/${OS_EXTRA_DIR}/libraries arduino-sources/"
     exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/avr/libraries arduino-sources/
-    #exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/libraries arduino-sources/
-#    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/examples/* ard-ex/
+    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/libraries arduino-sources/
+    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/build/shared/examples/* ard-ex/
 
     if [ "$AVRTOOLS_COPY" = "true" ]
     then
