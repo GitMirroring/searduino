@@ -27,8 +27,12 @@ SEARDUINO_PATH=../
 ARDUINO_PATH=./
 
 
-SRC_C=core/WInterrupts.c  core/wiring_analog.c  core/wiring.c  core/wiring_digital.c  core/wiring_pulse.c  core/wiring_shift.c
-SRC_CXX=core/CDC.cpp  core/Print.cpp   core/Tone.cpp     core/WMath.cpp core/HardwareSerial.cpp  core/IPAddress.cpp  core/new.cpp   core/Stream.cpp  core/USBCore.cpp  core/WString.cpp
+SRC_C=./core/wiring_analog.c ./core/wiring_digital.c ./core/hooks.c ./core/wiring_shift.c ./core/wiring.c ./core/WInterrupts.c ./core/wiring_pulse.c
+
+#core/WInterrupts.c  core/wiring_analog.c  core/wiring.c  core/wiring_digital.c  core/wiring_pulse.c  core/wiring_shift.c
+SRC_CXX=./core/WString.cpp ./core/Tone.cpp ./core/IPAddress.cpp ./core/HardwareSerial3.cpp ./core/HardwareSerial2.cpp ./core/HardwareSerial.cpp ./core/Stream.cpp ./core/PluggableUSB.cpp ./core/HardwareSerial0.cpp ./core/WMath.cpp ./core/abi.cpp ./core/CDC.cpp ./core/new.cpp  ./core/USBCore.cpp ./core/Print.cpp ./core/HardwareSerial1.cpp
+# ./core/main.cpp
+#core/CDC.cpp  core/Print.cpp   core/Tone.cpp     core/WMath.cpp core/HardwareSerial.cpp  core/IPAddress.cpp  core/new.cpp   core/Stream.cpp  core/USBCore.cpp  core/WString.cpp
 
 LIB_PATH=$(SEARDUINO_PATH)/arduino-sources/lib/$(BOARD)/
 LIB=$(LIB_PATH)/libsearduino.a
