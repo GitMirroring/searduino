@@ -31,9 +31,9 @@ else
 SUBDIRS=include arduino wire EEPROM Ethernet Firmata LiquidCrystal SD Servo SoftwareSerial SPI Stepper 
 LIQUID_SRC=LiquidCrystal/src/liquidcrystal.cpp
 #LIQUID_SRC=../libraries/LiquidCrystal/src/LiquidCrystal.cpp  
-LIQUID_H=../libraries/LiquidCrystal/src/LiquidCrystal.h
+#LIQUID_H=../libraries/LiquidCrystal/src/LiquidCrystal.h
 ARDUINO_SHORT_PATH=/usr/share/arduino/
-LIQUID_INC=-I$(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/LiquidCrystal/
+#LIQUID_INC=-I$(ARDUINO_SHORT_PATH)/hardware/arduino/avr/libraries/LiquidCrystal/
 endif
 
 library_includedir=$(includedir)/searduino
@@ -152,6 +152,7 @@ AM_CFLAGS= \
            -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/ \
            -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/utility/ \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire/utility  \
+           -I$(SEARDUINO_LIB_INC_PATH)/Wire/src/utility  \
            -I$(SEARDUINO_LIB_INC_PATH)/LiquidCrystal \
            -I../faked-arduino/include/arduino  \
            -I../faked-arduino/include/         \
@@ -168,12 +169,15 @@ AM_CFLAGS= \
 
 AM_CXXFLAGS= \
            -I$(SEARDUINO_INC_PATH)/           \
-           -I$(SEARDUINO_LIB_INC_PATH)/Wire \
            -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/ \
            -I$(SEARDUINO_LIB_INC_PATH)/../hardware/arduino/avr/libraries/Wire/src/utility/ \
+           -I$(SEARDUINO_LIB_INC_PATH)/Wire \
+           -I$(SEARDUINO_LIB_INC_PATH)/Wire/src \
            -I$(SEARDUINO_LIB_INC_PATH)/Wire/utility \
+           -I$(SEARDUINO_LIB_INC_PATH)/Wire/src/utility  \
            -I$(SEARDUINO_LIB_INC_PATH)/Servo \
            -I$(SEARDUINO_LIB_INC_PATH)/LiquidCrystal \
+           -I$(SEARDUINO_LIB_INC_PATH)/LiquidCrystal/src \
            -I../faked-arduino/include/arduino   \
            -I../faked-arduino/include/avr       \
            -I../faked-arduino/include/          \

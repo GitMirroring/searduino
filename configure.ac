@@ -768,7 +768,7 @@ else
     then
         GET_SRC_ARGS=" --avrtools-copy"
     fi
-    echo "./bin/get-arduino-src.sh $GET_SRC_ARGS"
+#    echo "./bin/get-arduino-src.sh $GET_SRC_ARGS"
     ./bin/get-arduino-src.sh $GET_SRC_ARGS
     exit_on_failure $? ./bin/get-arduino-src.sh
     export ARDUINO_PATH=${SEARD_PREFIX}/

@@ -104,6 +104,8 @@ get_sources()
 	       exec_comm mv   $ARD_FILE download-tmp
 	fi
     fi
+
+
 }
 
 unpack_sources()
@@ -136,6 +138,7 @@ setup_sources()
     exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/avr/cores/arduino/* arduino-sources/core
     exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/avr/variants/* arduino-sources/variants/
     echo " *********************** COPY: download-tmp/${OS_EXTRA_DIR}/libraries"
+    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/avr/libraries arduino-sources/
     exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/libraries arduino-sources/
     exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/build/shared/examples/* ard-ex/
 
@@ -144,7 +147,27 @@ setup_sources()
         mkdir -p avr-tools-copy/
         cp -r download-tmp/${OS_EXTRA_DIR}/hardware/tools/* avr-tools-copy/
     fi
+    cd arduino-sources/libraries
+    LCD_FILE=1.0.7.tar.gz
+    if test -f libraries/${LCD_FILE} ;
+    then
+        echo "Not downloading LiquidCrystal ($LCD_FILE)"
+    else
+        LCD_URL=https://github.com/arduino-libraries/LiquidCrystal/archive/${LCD_FILE}
+        echo "Downloading LiquidCrystal ($LCD_FILE)"
+        
+    fi
     
+    wget $LCD_URL
+    exit_on_failure $? "wget $LCD_URL"
+    
+    tar zxvf $LCD_FILE
+    exit_on_failure $? "tar zxvf $LCD_FILE"
+    
+    mv LiquidCrystal-1.0.7 LiquidCrystal
+    
+    cd -
+
 }
 
 
