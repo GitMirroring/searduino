@@ -56,11 +56,7 @@ endif
 EXTRA_DIST= $(SEARD_JNI_SRC) $(SEARDUINO_JAVA_SOURCES)
 
 AM_CFLAGS= -DSEARDUINO_STUB -I$(SEARDUINO_INC_PATH)/   -I../../faked-arduino/include/arduino -I../../faked-arduino/include/  -I../../arduino-extras/include/ @CPPFLAGS@ 
-AM_CXXFLAGS= -DSEARDUINO_STUB -I$(SEARDUINO_INC_PATH)/   -I../../faked-arduino/include/arduino -I../../faked-arduino/include/  -I../../arduino-extras/include/ @CPPFLAGS@ 
-=======
-AM_CFLAGS= -I$(SEARDUINO_INC_PATH)/   -I../../faked-arduino/include/arduino -I../../faked-arduino/include/  -I../../arduino-extras/include/ @CPPFLAGS@ 
-AM_CXXFLAGS= -I$(SEARDUINO_INC_PATH)/ -I$(SEARDUINO_INC_PATH)/  -I../../faked-arduino/include/arduino  -I../../faked-arduino/include/avr/ -I../../faked-arduino/include/  -I../../arduino-extras/include/ @CPPFLAGS@ 
->>>>>>> d1c37759eea3342f3822720092ac166c7dca2aea
+AM_CXXFLAGS= -DSEARDUINO_STUB -I$(SEARDUINO_INC_PATH)/ -I$(SEARDUINO_INC_PATH)/  -I../../faked-arduino/include/arduino  -I../../faked-arduino/include/avr/ -I../../faked-arduino/include/  -I../../arduino-extras/include/ @CPPFLAGS@ 
 
 AM_LDFLAGS= -L../../faked-arduino/.libs   -lsearduinostub -no-undefined
 
