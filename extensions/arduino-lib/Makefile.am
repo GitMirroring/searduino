@@ -48,6 +48,7 @@ AM_CFLAGS=-I$(SEARDUINO_INC_PATH)/ \
 	  -I../../faked-arduino/include/ \
           -I../../faked-arduino/ \
           -I../../arduino-extras/include \
+          -DSEARDUINO_STUB \
           -Dmain=searduino_main
 
 AM_LDFLAGS=

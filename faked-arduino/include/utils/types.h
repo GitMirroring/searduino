@@ -24,10 +24,13 @@
 #ifndef SEARDUINO_TYPES_H
 #define SEARDUINO_TYPES_H
 
+
 #define PROGMEM 
 
+#ifndef SOURCE_CPP
 typedef short unsigned int uint16_t;
 typedef unsigned char      uint8_t;
+#endif /* SEARDUINO_STUB */
 
 #endif /* SEARDUINO_TYPES_H */
 

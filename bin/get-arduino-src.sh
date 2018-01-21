@@ -21,13 +21,17 @@ else
     MY_OS=$(uname -s )
     OS_EXTRA_DIR="arduino-1.0.5"
 fi
-
+OS_EXTRA_DIR="Arduino-1.8.5"
+#https://github.com/arduino/Arduino/releases/download/1.8.5/Arduino-1.8.5.tar.xz
 if [ "$MY_OS" = "Linux" ]
 then
     if [ "$(uname -m | grep -c _64)" != "0" ] 
 	then
 	ARD_BASE=http://arduino.googlecode.com/files/
 	ARD_FILE=arduino-1.0.5-linux64.tgz
+	ARD_URL=$ARD_BASE/$ARD_FILE
+        ARD_BASE=https://github.com/arduino/Arduino/releases/download/1.8.5/
+        ARD_FILE=Arduino-1.8.5.tar.xz
 	ARD_URL=$ARD_BASE/$ARD_FILE
     else
 	ARD_BASE=http://arduino.googlecode.com/files/
@@ -107,7 +111,7 @@ unpack_sources()
     exec_comm cd download-tmp
     if [ "$MY_OS" = "Linux" ]
     then
-	exec_comm tar zxvf $ARD_FILE
+	exec_comm tar xJvf $ARD_FILE
     elif [ "${MY_OS:0:5}" = "CYGWI" ]
     then
 	exec_comm unzip -u $ARD_FILE
@@ -129,10 +133,11 @@ setup_sources()
     mkdir -p arduino-sources/variants
     mkdir -p ard-ex
     
-    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/cores/arduino/* arduino-sources/core
-    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/variants/* arduino-sources/variants/
+    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/avr/cores/arduino/* arduino-sources/core
+    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/hardware/arduino/avr/variants/* arduino-sources/variants/
+    echo " *********************** COPY: download-tmp/${OS_EXTRA_DIR}/libraries"
     exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/libraries arduino-sources/
-    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/examples/* ard-ex/
+    exec_comm cp -r download-tmp/${OS_EXTRA_DIR}/build/shared/examples/* ard-ex/
 
     if [ "$AVRTOOLS_COPY" = "true" ]
     then
@@ -153,16 +158,15 @@ create_mk()
 }
 
 
-
 if [ -f arduino-sources/core/WMath.cpp ]
 then
     echo "Arduino code already downloaded, skipping download and unpack"
 else
     get_sources
-    unpack_sources
-    setup_sources
 fi
 
+unpack_sources
+setup_sources
 create_mk
 
 exit 0

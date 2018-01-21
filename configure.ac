@@ -748,7 +748,7 @@ then
       LCD_URL=https://github.com/arduino-libraries/LiquidCrystal/archive/${LCD_FILE}
       echo "Downloading LiquidCrystal ($LCD_FILE)"
 
-      cd libraries
+      cd arduino-sources/libraries
     
       wget $LCD_URL
       exit_on_failure $? "wget $LCD_URL"
@@ -756,7 +756,7 @@ then
       tar zxvf $LCD_FILE
       exit_on_failure $? "tar zxvf $LCD_FILE"
 
-      ln -s LiquidCrystal-1.0.7 LiquidCrystal
+      mv LiquidCrystal-1.0.7 LiquidCrystal
 
       cd -
     fi

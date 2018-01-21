@@ -55,7 +55,6 @@ static unsigned int digitalWrite_timelimit = 20*1000;
 #define genericWrite_timelimit digitalWrite_timelimit
 
 
-
 uint8_t A0  = 0;
 uint8_t A1  = 0;
 uint8_t A2  = 0;

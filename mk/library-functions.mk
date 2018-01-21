@@ -23,8 +23,8 @@
 # MA  02110-1301, USA.                                              
 #
 #
-SEARDUINO_PATH=/usr/local/
-ARDUINO_PATH==/usr/share/arduino/hardware/arduino/avr
+SEARDUINO_PATH=/opt/searduino-general/
+ARDUINO_PATH==/opt/searduino-general/
 
 export SRC_C
 export SRC_CXX
