@@ -29,6 +29,9 @@ case "$MY_OS" in
             *edora*)
                 DIST="fedora"
                 ;;
+            *fc*)
+                DIST="fedora"
+                ;;
             *)
                 echo "Can't determine OS/Dist"
                 exit 1
