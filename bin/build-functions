@@ -85,7 +85,8 @@ setup_c_flags()
 {
     if [ "$1" = "fedora" ]
     then
-        DEFAULT_JAVA_PATH=/usr/lib/jvm/java-1.7.0/include/
+#        DEFAULT_JAVA_PATH=/usr/lib/jvm/java-1.7.0/include/
+         DEFAULT_JAVA_PATH=/usr/lib/jvm/java-1.8.0-openjdk/include
 	setup_gnulinux_c_flags
     elif [ "$1" = "debian" ]
     then
