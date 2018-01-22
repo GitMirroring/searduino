@@ -128,6 +128,34 @@ unpack_sources()
     exec_comm cd ..
 }
 
+get_lib()
+{
+    D_FILE=$1
+    D_URL=$2
+    D_DIR=$3
+    D_NAME=$4
+
+    if test -f libraries/${D_FILE} ;
+    then
+      echo "Not downloading $D_FILE)"
+    else
+      echo "Downloading $D_FILE ($D_URL)"
+
+      cd arduino-sources/libraries
+    
+      wget $D_URL
+      exit_on_failure $? "wget $D_URL"
+
+      tar zxvf $D_FILE
+      exit_on_failure $? "tar zxvf $D_FILE"
+
+      mv  $D_DIR $D_NAME
+
+      cd -
+    fi
+}
+
+
 setup_sources()
 {
     mkdir -p arduino-sources
@@ -147,26 +175,9 @@ setup_sources()
         mkdir -p avr-tools-copy/
         cp -r download-tmp/${OS_EXTRA_DIR}/hardware/tools/* avr-tools-copy/
     fi
-    cd arduino-sources/libraries
-    LCD_FILE=1.0.7.tar.gz
-    if test -f libraries/${LCD_FILE} ;
-    then
-        echo "Not downloading LiquidCrystal ($LCD_FILE)"
-    else
-        LCD_URL=https://github.com/arduino-libraries/LiquidCrystal/archive/${LCD_FILE}
-        echo "Downloading LiquidCrystal ($LCD_FILE)"
-        
-    fi
-    
-    wget $LCD_URL
-    exit_on_failure $? "wget $LCD_URL"
-    
-    tar zxvf $LCD_FILE
-    exit_on_failure $? "tar zxvf $LCD_FILE"
-    
-    mv LiquidCrystal-1.0.7 LiquidCrystal
-    
-    cd -
+
+    get_lib 1.0.1.tar.gz https://github.com/arduino-libraries/Mouse/archive/1.0.1.tar.gz Mouse-1.0.1         Mouse 
+    get_lib 1.0.7.tar.gz https://github.com/arduino-libraries/LiquidCrystal/archive/1.0.7.tar.gz     LiquidCrystal-1.0.7 LiquidCrystal
 
 }
 
