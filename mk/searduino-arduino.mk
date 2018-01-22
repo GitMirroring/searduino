@@ -100,6 +100,8 @@ INC_FLAGS=  \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/EEPROM     	       \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/SD/EEPROM 	        \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/LiquidCrystal        \
+            -I$(ARDUINO_LIB_INC_PATH)/libraries/Mouse/src        \
+            -I$(ARDUINO_LIB_INC_PATH)/libraries/HID/src        \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/Servo                 \
             -I$(ARDUINO_LIB_INC_PATH)/libraries/SoftwareSerial         \
             -I$(ARDUINO_PATH)/libraries/SoftwareSerial/src      \
@@ -125,7 +127,7 @@ _CFLAGS=   -g $(USER_C_FLAGS) \
 
 _CXXFLAGS=-g -fPIC $(USER_CXX_FLAGS) \
              $(MODULE_CXX_FLAGS) \
-             $(INC_FLAGS) $(USER_ARDUINO_CXX_FLAGS) 
+             $(INC_FLAGS) $(USER_ARDUINO_CXX_FLAGS)  -fno-threadsafe-statics -std=c++11
 
 ifdef CYGWIN_USED
 SEARDUINO_LD_PATH=$(shell cygpath -w ${SEARDUINO_PATH})
