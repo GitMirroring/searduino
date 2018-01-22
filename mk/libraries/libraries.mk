@@ -39,7 +39,8 @@ SRC_CXX=./Ethernet/src/Ethernet.cpp \
  ./SPI/src/SPI.cpp  \
  ./SoftwareSerial/src/SoftwareSerial.cpp \
  ./Stepper/src/Stepper.cpp \
- ./HID/src/HID.cpp
+ ./HID/src/HID.cpp \
+ ./Mouse/src/Mouse.cpp
 
 #./Firmata/Firmata.cpp
 
