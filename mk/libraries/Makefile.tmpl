@@ -70,6 +70,12 @@ install: due uno mega mega2560 due leonardo
 	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/LiquidCrystal
 	 @cp -r LiquidCrystal/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/LiquidCrystal/ 
 
+	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/HID
+	 @cp -r HID/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/HID/ 
+
+	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Mouse
+	 @cp -r Mouse/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/Mouse/ 
+
 #	 @mkdir -p         $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SD
 #	 @cp -r SD/src/*.h   $(INSTALLATION_DIR)/include/searduino/arduino-sources/libraries/SD/		       
 
